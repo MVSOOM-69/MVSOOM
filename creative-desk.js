@@ -208,59 +208,87 @@ scene.add(servicePaper);
 
   updateScroll();
 
-  /* ANIMATION */
+  
+/* SCROLL CAMERA */
 
-  function animate() {
-    requestAnimationFrame(animate);
+let scrollProgress = 0;
+let currentProgress = 0;
 
-    currentProgress +=
-      (scrollProgress - currentProgress) * 0.035;
+function updateScroll() {
+  const maxScroll =
+    document.documentElement.scrollHeight - window.innerHeight;
 
-    const angle = currentProgress * Math.PI * 0.65;
-
-    const radius = 10;
-
-    const targetX = Math.sin(angle) * radius;
-    const targetZ = Math.cos(angle) * radius;
-
-    camera.position.x +=
-      (targetX - camera.position.x) * 0.025;
-
-    camera.position.z +=
-      (targetZ - camera.position.z) * 0.025;
-
-    camera.position.y +=
-      ((6.5 + Math.sin(angle) * 1.2) - camera.position.y) * 0.025;
-
-    camera.lookAt(0, 0, 0);
-
-    paper.rotation.z = -0.08 + Math.sin(currentProgress * 5) * 0.025;
-
-
-/* FLOATING PAPER ANIMATION */
-
-const floatTime = performance.now() * 0.001;
-
-servicePaper.position.y =
-  1.8 + Math.sin(floatTime * 1.5) * 0.4;
-
-servicePaper.rotation.z =
-  -0.2 + Math.sin(floatTime * 0.9) * 0.12;
-
-servicePaper.rotation.x =
-  -0.15 + Math.sin(floatTime * 0.6) * 0.08;
-    
-
-
-    
-
-  /* RESPONSIVE */
-
-  window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  });
+  scrollProgress = maxScroll > 0
+    ? window.scrollY / maxScroll
+    : 0;
 }
+
+window.addEventListener("scroll", updateScroll, {
+  passive: true
+});
+
+updateScroll();
+
+/* ANIMATION */
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  currentProgress +=
+    (scrollProgress - currentProgress) * 0.035;
+
+  const angle = currentProgress * Math.PI * 0.65;
+  const radius = 10;
+
+  const targetX = Math.sin(angle) * radius;
+  const targetZ = Math.cos(angle) * radius;
+
+  camera.position.x +=
+    (targetX - camera.position.x) * 0.025;
+
+  camera.position.z +=
+    (targetZ - camera.position.z) * 0.025;
+
+  camera.position.y +=
+    ((6.5 + Math.sin(angle) * 1.2) - camera.position.y) * 0.025;
+
+  camera.lookAt(0, 0, 0);
+
+  paper.rotation.z =
+    -0.08 + Math.sin(currentProgress * 5) * 0.025;
+
+  /* FLOATING PAPER */
+
+  const floatTime = performance.now() * 0.001;
+
+  servicePaper.position.y =
+    1.8 + Math.sin(floatTime * 1.5) * 0.4;
+
+  servicePaper.rotation.z =
+    -0.2 + Math.sin(floatTime * 0.9) * 0.12;
+
+  servicePaper.rotation.x =
+    -0.15 + Math.sin(floatTime * 0.6) * 0.08;
+
+  /* RENDER THE SCENE */
+
+  renderer.render(scene, camera);
+}
+
+/* START ANIMATION */
+
+animate();
+
+/* RESPONSIVE */
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+}
+
+
+  
