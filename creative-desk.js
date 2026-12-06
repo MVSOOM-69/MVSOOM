@@ -462,6 +462,65 @@ brandingPaper.traverse(object => {
 });
 
 scene.add(brandingPaper);
+  /* FLOATING SERVICE PAPER — LETTER & DOCUMENT DESIGN */
+const letterPaper = new THREE.Group();
+
+const letterSheet = new THREE.Mesh(
+  new THREE.BoxGeometry(2.2, 0.035, 2.8),
+  new THREE.MeshStandardMaterial({
+    color: "#f8f3e9",
+    roughness: 0.95,
+    side: THREE.DoubleSide
+  })
+);
+letterPaper.add(letterSheet);
+
+/* Letter heading */
+const letterHeading = new THREE.Mesh(
+  new THREE.BoxGeometry(1.15, 0.02, 0.07),
+  new THREE.MeshStandardMaterial({ color: "#a47755" })
+);
+letterHeading.position.set(-0.25, 0.035, -0.85);
+letterPaper.add(letterHeading);
+
+/* Letter text lines */
+const letterLineMaterial = new THREE.MeshStandardMaterial({
+  color: "#8c8173"
+});
+
+for (let i = 0; i < 6; i++) {
+  const line = new THREE.Mesh(
+    new THREE.BoxGeometry(
+      i === 5 ? 0.75 : 1.55 - (i % 3) * 0.12,
+      0.015,
+      0.025
+    ),
+    letterLineMaterial
+  );
+
+  line.position.set(-0.05, 0.04, -0.45 + i * 0.22);
+  letterPaper.add(line);
+}
+
+/* Signature */
+const signature = new THREE.Mesh(
+  new THREE.BoxGeometry(0.65, 0.025, 0.09),
+  new THREE.MeshStandardMaterial({ color: "#a47755" })
+);
+signature.position.set(0.45, 0.045, 0.95);
+letterPaper.add(signature);
+
+letterPaper.position.set(-4.2, 2.4, -3.2);
+letterPaper.rotation.set(-0.18, 0.35, 0.16);
+
+letterPaper.traverse(object => {
+  if (object.isMesh) {
+    object.castShadow = true;
+    object.receiveShadow = true;
+  }
+});
+
+scene.add(letterPaper);
 
 
   servicePaper.traverse(object => {
