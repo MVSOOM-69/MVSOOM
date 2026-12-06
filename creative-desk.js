@@ -629,27 +629,7 @@ function animate() {
   /* FLOATING PAPER */
 
   const floatTime = performance.now() * 0.001;
-  /* SCROLL-BASED PAPER REVEAL */
-const reveal = (start, end) =>
-  THREE.MathUtils.clamp(
-    (currentProgress - start) / (end - start),
-    0,
-    1
-  );
 
-servicePaper.scale.setScalar(0.65 + reveal(0.02, 0.18) * 0.35);
-websitePaper.scale.setScalar(0.65 + reveal(0.22, 0.40) * 0.35);
-brandingPaper.scale.setScalar(0.65 + reveal(0.45, 0.63) * 0.35);
-letterPaper.scale.setScalar(0.65 + reveal(0.68, 0.85) * 0.35);
-
-  servicePaper.position.y =
-    1.8 + Math.sin(floatTime * 1.5) * 0.4;
-
-  servicePaper.rotation.z =
-    -0.2 + Math.sin(floatTime * 0.9) * 0.12;
-
-  servicePaper.rotation.x =
-    -0.15 + Math.sin(floatTime * 0.6) * 0.08;
 
 /* WEBSITE PAPER ANIMATION */
 
