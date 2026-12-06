@@ -580,7 +580,16 @@ letterPaper.userData.category = "documents";
   scene.add(pencilGroup);
 
 
-  
+  /* SERVICE PAPER INTERACTION */
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+const servicePapers = [
+  servicePaper,
+  websitePaper,
+  brandingPaper,
+  letterPaper
+];
 /* SCROLL CAMERA */
 
 let scrollProgress = 0;
