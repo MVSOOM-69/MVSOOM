@@ -118,9 +118,9 @@ paper.rotation.z = -0.08;
   graphite.position.x = 1.84;
   pencilGroup.add(graphite);
 
-  pencilGroup.position.set(0.2, 0.18, 2.2);
-  pencilGroup.rotation.y = -0.12;
-  pencilGroup.rotation.z = -0.12;
+  pencilGroup.position.set(0.3, 0.22, 2.2);
+pencilGroup.rotation.y = -0.35;
+pencilGroup.rotation.z = -0.35;
   pencilGroup.traverse(object => {
     if (object.isMesh) object.castShadow = true;
   });
