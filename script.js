@@ -451,20 +451,13 @@ function setLanguage(language) {
   }
 }
 
-  
-
-  
-
-
 /* SERVICE CATEGORY INTERACTION */
 
 function selectCategory(id) {
   const category = categories.find(item => item.id === id);
 
   if (!category) return;
-document.getElementById("serviceSelect").addEventListener("change", () => {
-  renderServiceQuestions();
-});
+
   document.querySelectorAll(".service-object").forEach(button => {
     button.classList.toggle(
       "active",
@@ -491,6 +484,20 @@ document.getElementById("serviceSelect").addEventListener("change", () => {
   document.getElementById("detailDescription").textContent =
     text.descriptions[id];
 }
+
+/* SERVICE BUTTONS */
+
+document.querySelectorAll(".service-object").forEach(button => {
+  button.addEventListener("click", () => {
+    selectCategory(button.dataset.category);
+  });
+});
+
+/* SERVICE DROPDOWN */
+
+document.getElementById("serviceSelect").addEventListener("change", event => {
+  selectCategory(event.target.value);
+});
 
 /* BOX MENU */
 
