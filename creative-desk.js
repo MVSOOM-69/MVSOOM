@@ -1,23 +1,22 @@
 
 import * as THREE from "three";
 
-/* MVSOOM — 3D CREATIVE DESK */
+/* MVSOOM — CONTINUOUS 3D DESK */
 
-const sceneContainer = document.querySelector(".desk-scene");
+const container = document.querySelector(".desk-scene");
 
-if (sceneContainer) {
+if (container) {
   const scene = new THREE.Scene();
-  scene.background = null;
 
   const camera = new THREE.PerspectiveCamera(
     35,
-    sceneContainer.clientWidth / sceneContainer.clientHeight,
+    window.innerWidth / window.innerHeight,
     0.1,
     100
   );
 
   camera.position.set(4.8, 6.5, 8.5);
-camera.lookAt(0, 0, 0);
+  camera.lookAt(0, 0, 0);
 
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
@@ -25,60 +24,51 @@ camera.lookAt(0, 0, 0);
   });
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(
-    sceneContainer.clientWidth,
-    sceneContainer.clientHeight
-  );
-
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   renderer.domElement.className = "creative-desk-canvas";
-  sceneContainer.appendChild(renderer.domElement);
+  document.body.appendChild(renderer.domElement);
 
   /* LIGHTING */
 
-  const ambient = new THREE.AmbientLight("#fff2df", 2);
-  scene.add(ambient);
+  scene.add(new THREE.AmbientLight("#fff2df", 1.8));
 
-  const sunlight = new THREE.DirectionalLight("#fff8e9", 3);
-  sunlight.position.set(-3, 7, 5);
+  const sunlight = new THREE.DirectionalLight("#fff8e9", 2.5);
+  sunlight.position.set(-3, 8, 5);
   sunlight.castShadow = true;
   scene.add(sunlight);
 
   /* DESK */
 
-  const deskMaterial = new THREE.MeshStandardMaterial({
-    color: "#c9ad8b",
-    roughness: 0.85
-  });
-
   const desk = new THREE.Mesh(
     new THREE.BoxGeometry(12, 0.2, 8),
-    deskMaterial
+    new THREE.MeshStandardMaterial({
+      color: "#c9ad8b",
+      roughness: 0.85
+    })
   );
 
   desk.position.y = -0.18;
   desk.receiveShadow = true;
   scene.add(desk);
 
-  /* PAPER */
-
-  const paperMaterial = new THREE.MeshStandardMaterial({
-    color: "#f8f3e9",
-    roughness: 0.95,
-    side: THREE.DoubleSide
-  });
+  /* MAIN PAPER */
 
   const paper = new THREE.Mesh(
     new THREE.BoxGeometry(3.5, 0.035, 4.6),
-    paperMaterial
+    new THREE.MeshStandardMaterial({
+      color: "#f8f3e9",
+      roughness: 0.95,
+      side: THREE.DoubleSide
+    })
   );
 
   paper.position.set(0, 0.02, 0);
-paper.rotation.x = -0.16;
-paper.rotation.z = -0.08;
+  paper.rotation.x = -0.16;
+  paper.rotation.z = -0.08;
   paper.castShadow = true;
   paper.receiveShadow = true;
   scene.add(paper);
@@ -119,37 +109,62 @@ paper.rotation.z = -0.08;
   pencilGroup.add(graphite);
 
   pencilGroup.position.set(0.3, 0.22, 2.2);
-pencilGroup.rotation.y = -0.35;
-pencilGroup.rotation.z = -0.35;
+  pencilGroup.rotation.y = -0.35;
+  pencilGroup.rotation.z = -0.35;
+
   pencilGroup.traverse(object => {
     if (object.isMesh) object.castShadow = true;
   });
 
   scene.add(pencilGroup);
 
+  /* SCROLL CAMERA */
+
+  let scrollProgress = 0;
+  let currentProgress = 0;
+
+  function updateScroll() {
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    scrollProgress = maxScroll > 0
+      ? window.scrollY / maxScroll
+      : 0;
+  }
+
+  window.addEventListener("scroll", updateScroll, {
+    passive: true
+  });
+
+  updateScroll();
+
   /* ANIMATION */
-
-  let targetRotation = 0;
-  let currentRotation = 0;
-
-  window.addEventListener("scroll", () => {
-    const rect = sceneContainer.getBoundingClientRect();
-    const progress = 1 - rect.top / window.innerHeight;
-
-    targetRotation = THREE.MathUtils.clamp(
-      progress * 0.12,
-      -0.1,
-      0.2
-    );
-  }, { passive: true });
 
   function animate() {
     requestAnimationFrame(animate);
 
-    currentRotation += (targetRotation - currentRotation) * 0.035;
+    currentProgress +=
+      (scrollProgress - currentProgress) * 0.035;
 
-    paper.rotation.z = currentRotation;
-    pencilGroup.rotation.z = -0.12 + currentRotation * 0.5;
+    const angle = currentProgress * Math.PI * 0.65;
+
+    const radius = 10;
+
+    const targetX = Math.sin(angle) * radius;
+    const targetZ = Math.cos(angle) * radius;
+
+    camera.position.x +=
+      (targetX - camera.position.x) * 0.025;
+
+    camera.position.z +=
+      (targetZ - camera.position.z) * 0.025;
+
+    camera.position.y +=
+      ((6.5 + Math.sin(angle) * 1.2) - camera.position.y) * 0.025;
+
+    camera.lookAt(0, 0, 0);
+
+    paper.rotation.z = -0.08 + Math.sin(currentProgress * 5) * 0.025;
 
     renderer.render(scene, camera);
   }
@@ -158,17 +173,11 @@ pencilGroup.rotation.z = -0.35;
 
   /* RESPONSIVE */
 
-  const resizeObserver = new ResizeObserver(() => {
-    const width = sceneContainer.clientWidth;
-    const height = sceneContainer.clientHeight;
-
-    if (!width || !height) return;
-
-    camera.aspect = width / height;
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
 
-    renderer.setSize(width, height);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   });
-
-  resizeObserver.observe(sceneContainer);
 }
