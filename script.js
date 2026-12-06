@@ -685,12 +685,16 @@ confirmOrder.addEventListener("click", () => {
 setLanguage(currentLanguage);
 /* LOADER */
 
-setTimeout(() => {
+document.addEventListener("DOMContentLoaded", () => {
   const loader = document.getElementById("loader");
 
-  if (loader) {
-    loader.classList.add("done");
-  }
-}, 2000);
+  console.log("Loader found:", !!loader);
 
-};,
+  setTimeout(() => {
+    if (loader) {
+      loader.style.opacity = "0";
+      loader.style.visibility = "hidden";
+      console.log("Loader hidden");
+    }
+  }, 2500);
+});
