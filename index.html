@@ -381,69 +381,90 @@
   </div>
 
   <form class="order-form reveal" id="orderForm">
+  <div class="form-heading">
+    <span>PROJECT BRIEF</span>
+    <span>MVSOOM / 001</span>
+  </div>
 
+  <div class="form-grid">
+
+    <label>
+      <span data-i18n="formName">Your name</span>
+      <input name="name" type="text" required>
+    </label>
+
+    <label>
+      <span data-i18n="formEmail">Email address (optional)</span>
+      <input name="email" type="email">
+    </label>
+
+    <label class="full-field">
+      <span data-i18n="formService">Service category</span>
+      <select name="service" id="serviceSelect" required>
+        <option value="">Choose a category</option>
+        <option value="cv">CV & Resume</option>
+        <option value="presentations">Presentations</option>
+        <option value="documents">Letters & Documents</option>
+        <option value="graphic">Posters & Graphic Design</option>
+        <option value="cards">Business Cards & Name Cards</option>
+        <option value="web">Website Design & Development</option>
+        <option value="ideas">Idea Suggestions</option>
+        <option value="video">Video Script Writing</option>
+        <option value="research">Research Services</option>
+      </select>
+    </label>
+
+    <div class="full-field dynamic-fields" id="dynamicFields"></div>
+
+    <label class="full-field">
+      <span data-i18n="formDetails">Additional requirements</span>
+      <textarea name="details" rows="4"
+        placeholder="Anything else we should know?"></textarea>
+    </label>
+
+    <label>
+      <span data-i18n="formDeadline">Preferred deadline</span>
+      <input name="deadline" type="text" placeholder="e.g. 2 weeks">
+    </label>
+
+    <label>
+      <span data-i18n="formBudget">Estimated budget (USD)</span>
+      <input name="budget" type="text" placeholder="Optional">
+    </label>
+
+  </div>
+
+  <div class="order-review" id="orderReview" hidden>
     <div class="form-heading">
-      <span>PROJECT BRIEF</span>
-      <span>MVSOOM / 001</span>
+      <span>ORDER SUMMARY</span>
+      <span>MVSOOM / REVIEW</span>
     </div>
 
-    <div class="form-grid">
+    <div id="orderSummary"></div>
 
-      <label>
-        <span data-i18n="formName">Your name</span>
-        <input name="name" type="text" required>
-      </label>
-
-      <label>
-        <span data-i18n="formEmail">Email address (optional)</span>
-        <input name="email" type="email">
-      </label>
-
-      <label class="full-field">
-        <span data-i18n="formService">Service category</span>
-        <select name="service" required>
-          <option value="">Choose a category</option>
-          <option>CV & Resume</option>
-          <option>Presentations</option>
-          <option>Letters & Documents</option>
-          <option>Posters & Graphic Design</option>
-          <option>Business Cards & Name Cards</option>
-          <option>Website Design & Development</option>
-          <option>Idea Suggestions</option>
-          <option>Video Script Writing</option>
-          <option>Research Services</option>
-        </select>
-      </label>
-
-      <label class="full-field">
-        <span data-i18n="formDetails">What do you need?</span>
-        <textarea name="details" rows="4" required
-          placeholder="Describe your idea or requirements..."></textarea>
-      </label>
-
-      <label>
-        <span data-i18n="formDeadline">Preferred deadline</span>
-        <input name="deadline" type="text" placeholder="e.g. 2 weeks">
-      </label>
-
-      <label>
-        <span data-i18n="formBudget">Estimated budget (USD)</span>
-        <input name="budget" type="text" placeholder="Optional">
-      </label>
-
-    </div>
-
-    <p class="form-note" data-i18n="formNote">
-      Submitting opens WhatsApp with your project brief.
-      Review the message and press Send there.
+    <p class="review-price">
+      Final price: To be confirmed by MVSOOM
     </p>
 
-    <button class="button button-paper form-submit" type="submit">
-      <span data-i18n="reviewOrder">Review & continue to WhatsApp</span> ↗
+    <button class="button button-paper" type="button" id="confirmOrder">
+      Confirm & Order ↗
     </button>
 
-    <p id="formFeedback" class="form-feedback"></p>
-  </form>
+    <button class="review-back" type="button" id="editOrder">
+      ← Edit order details
+    </button>
+  </div>
+
+  <p class="form-note" data-i18n="formNote">
+    Review your order before continuing to WhatsApp.
+  </p>
+
+  <button class="button button-paper form-submit" type="submit">
+    <span data-i18n="reviewOrder">Review Order</span> ↗
+  </button>
+
+  <p id="formFeedback" class="form-feedback"></p>
+</form>
 
   <footer class="footer">
     <a class="footer-wordmark" href="#home">MVSOOM<span>.</span></a>
