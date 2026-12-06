@@ -55,6 +55,7 @@ button {
   display: grid;
   place-items: center;
   transition: opacity .7s, visibility .7s;
+pointer-events: none;
 }
 
 .loader.done {
