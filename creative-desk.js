@@ -110,6 +110,26 @@ for (let i = 0; i < 9; i++) {
   paper.receiveShadow = true;
   scene.add(paper);
   
+/* LAYERED PAPER STACK */
+
+const secondSheet = new THREE.Mesh(
+  new THREE.BoxGeometry(3.5, 0.035, 4.6),
+  new THREE.MeshStandardMaterial({
+    color: "#e9dfce",
+    roughness: 0.98,
+    side: THREE.DoubleSide
+  })
+);
+
+secondSheet.position.set(0.08, -0.015, 0.08);
+secondSheet.rotation.x = -0.16;
+secondSheet.rotation.z = -0.08;
+secondSheet.castShadow = true;
+secondSheet.receiveShadow = true;
+
+scene.add(secondSheet);
+
+  
 /* FLOATING SERVICE PAPER — PRESENTATION DESIGN */
 
 const servicePaper = new THREE.Group();
