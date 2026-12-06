@@ -188,25 +188,6 @@ scene.add(servicePaper);
 
   scene.add(pencilGroup);
 
-  /* SCROLL CAMERA */
-
-  let scrollProgress = 0;
-  let currentProgress = 0;
-
-  function updateScroll() {
-    const maxScroll =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    scrollProgress = maxScroll > 0
-      ? window.scrollY / maxScroll
-      : 0;
-  }
-
-  window.addEventListener("scroll", updateScroll, {
-    passive: true
-  });
-
-  updateScroll();
 
   
 /* SCROLL CAMERA */
