@@ -307,6 +307,102 @@ const serviceQuestions = {
     { key: "citationStyle", name: "citationStyle", type: "select", options: ["APA", "MLA", "Chicago", "No preference"] }
   ]
 };
+const optionTranslations = {
+  "1": "1",
+  "2": "2",
+  "3+": "3+",
+  "5–10": "5–10",
+  "10–20": "10–20",
+  "20–30": "20–30",
+  "30+": "30+",
+  "1 page": "1 page",
+  "2 pages": "2 pages",
+  "3+ pages": "3+ pages",
+  "4–6 pages": "4–6 pages",
+  "7–10 pages": "7–10 pages",
+  "10+ pages": "10+ pages",
+  "1 design": "1 design",
+  "2–5 designs": "2–5 designs",
+  "6+ designs": "6+ designs",
+  "Single-sided": "Single-sided",
+  "Double-sided": "Double-sided",
+  "Formal letter": "Formal letter",
+  "Application letter": "Application letter",
+  "Motivation letter": "Motivation letter",
+  "Poster": "Poster",
+  "Social media design": "Social media design",
+  "Flyer": "Flyer",
+  "Banner": "Banner",
+  "Business card": "Business card",
+  "Name card": "Name card",
+  "Personal card": "Personal card",
+  "Portfolio": "Portfolio",
+  "Business": "Business",
+  "Personal": "Personal",
+  "E-commerce": "E-commerce",
+  "Academic": "Academic",
+  "Educational": "Educational",
+  "YouTube": "YouTube",
+  "Instagram Reel": "Instagram Reel",
+  "TikTok": "TikTok",
+  "Advertisement": "Advertisement",
+  "Under 1 minute": "Under 1 minute",
+  "1–3 minutes": "1–3 minutes",
+  "3–5 minutes": "3–5 minutes",
+  "5+ minutes": "5+ minutes",
+  "School": "School",
+  "University": "University",
+  "General": "General",
+  "APA": "APA",
+  "MLA": "MLA",
+  "Chicago": "Chicago",
+  "No preference": "No preference",
+  "Other": "Other"
+};
+
+function renderServiceQuestions() {
+  const container = document.getElementById("dynamicFields");
+  const service = document.getElementById("serviceSelect").value;
+  const lang = translations[currentLanguage];
+
+  container.replaceChildren();
+
+  const questions = serviceQuestions[service];
+  if (!questions) return;
+
+  questions.forEach(question => {
+    const label = document.createElement("label");
+    const title = document.createElement("span");
+    title.textContent = lang[question.key];
+
+    let field;
+
+    if (question.type === "select") {
+      field = document.createElement("select");
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = lang.selectOption;
+      field.appendChild(placeholder);
+
+      question.options.forEach(option => {
+        const item = document.createElement("option");
+        item.value = option;
+        item.textContent = lang[option] || option;
+        field.appendChild(item);
+      });
+    } else {
+      field = document.createElement("input");
+      field.type = "text";
+    }
+
+    field.name = question.name;
+    field.required = true;
+
+    label.append(title, field);
+    container.appendChild(label);
+  });
+}
 const categories = [
   { id: "cv", key: "catCv", symbol: "Aa" },
   { id: "presentations", key: "catPresentations", symbol: "▤" },
