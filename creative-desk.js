@@ -218,6 +218,16 @@ scene.add(servicePaper);
 
     paper.rotation.z = -0.08 + Math.sin(currentProgress * 5) * 0.025;
 
+/* FLOATING PAPER ANIMATION */
+
+const floatTime = Date.now() * 0.001;
+
+servicePaper.position.y =
+  1.8 + Math.sin(floatTime * 1.2) * 0.12;
+
+servicePaper.rotation.z =
+  -0.2 + Math.sin(floatTime * 0.7) * 0.035;
+    
     renderer.render(scene, camera);
   }
 
