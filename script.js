@@ -684,8 +684,20 @@ confirmOrder.addEventListener("click", () => {
 
 setLanguage(currentLanguage);
 
-window.addEventListener("load", () => {
+/* LOADER */
+
+function hideLoader() {
   setTimeout(() => {
-    document.getElementById("loader").classList.add("done");
+    const loader = document.getElementById("loader");
+
+    if (loader) {
+      loader.classList.add("done");
+    }
   }, 2200);
-});
+}
+
+if (document.readyState === "complete") {
+  hideLoader();
+} else {
+  window.addEventListener("load", hideLoader, { once: true });
+}
