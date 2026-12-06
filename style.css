@@ -91,7 +91,6 @@ button {
   letter-spacing: .25em;
   color: #81786d;
 }
-
 .loader-pencil {
   position: absolute;
   width: 105px;
@@ -100,11 +99,27 @@ button {
   left: -120px;
   top: 45%;
   transform: rotate(-15deg);
-  animation: pencilSweep 1.1s forwards;
+  animation: pencilSweep 1.8s cubic-bezier(.65, 0, .35, 1) forwards;
 }
 
 @keyframes pencilSweep {
-  to { left: 120%; }
+  0% {
+    left: -120px;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
 }
 
 @keyframes fadeIn {
