@@ -420,7 +420,6 @@ let currentLanguage = localStorage.getItem("mvsoom-language") || "en";
 if (!translations[currentLanguage]) {
   currentLanguage = "en";
 }
-
 function setLanguage(language) {
   currentLanguage = language;
   localStorage.setItem("mvsoom-language", language);
@@ -447,14 +446,15 @@ function setLanguage(language) {
 
   if (active) {
     selectCategory(active.dataset.category);
+  } else {
+    renderServiceQuestions();
   }
 }
 
-document.querySelectorAll(".lang-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    setLanguage(button.dataset.lang);
-  });
-});
+  
+
+  
+
 
 /* SERVICE CATEGORY INTERACTION */
 
@@ -470,6 +470,11 @@ function selectCategory(id) {
     );
   });
 
+  const serviceSelect = document.getElementById("serviceSelect");
+  serviceSelect.value = id;
+
+  renderServiceQuestions();
+
   const text = translations[currentLanguage];
 
   document.getElementById("detailNumber").textContent =
@@ -484,12 +489,6 @@ function selectCategory(id) {
   document.getElementById("detailDescription").textContent =
     text.descriptions[id];
 }
-
-document.querySelectorAll(".service-object").forEach(button => {
-  button.addEventListener("click", () => {
-    selectCategory(button.dataset.category);
-  });
-});
 
 /* BOX MENU */
 
