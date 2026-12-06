@@ -1408,3 +1408,36 @@ h2 em {
   z-index: 2;
   pointer-events: none;
 }
+
+/* MVSOOM — PERSISTENT 3D WORLD */
+
+.creative-desk-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Keep section backgrounds below the 3D world */
+main > section,
+main > .intro-strip {
+  position: relative;
+  isolation: auto;
+}
+
+/* Keep website content above the 3D world */
+main > section > *,
+main > .intro-strip > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep navigation and overlays above everything */
+.topbar,
+.menu-panel,
+.loader {
+  z-index: 100;
+}
