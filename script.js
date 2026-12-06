@@ -687,5 +687,5 @@ setLanguage(currentLanguage);
 window.addEventListener("load", () => {
   setTimeout(() => {
     document.getElementById("loader").classList.add("done");
-  }, 1100);
+  }, 2200);
 });
