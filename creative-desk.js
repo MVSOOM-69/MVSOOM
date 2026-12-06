@@ -72,6 +72,58 @@ if (container) {
   paper.castShadow = true;
   paper.receiveShadow = true;
   scene.add(paper);
+  
+/* FLOATING SERVICE PAPER — PRESENTATION DESIGN */
+
+const servicePaper = new THREE.Group();
+
+const serviceSheet = new THREE.Mesh(
+  new THREE.BoxGeometry(2.2, 0.035, 2.8),
+  new THREE.MeshStandardMaterial({
+    color: "#f8f3e9",
+    roughness: 0.9,
+    side: THREE.DoubleSide
+  })
+);
+
+servicePaper.add(serviceSheet);
+
+/* Presentation preview */
+
+const previewMaterial = new THREE.MeshStandardMaterial({
+  color: "#d8c8ae",
+  roughness: 0.8
+});
+
+const preview = new THREE.Mesh(
+  new THREE.BoxGeometry(1.65, 0.025, 1.05),
+  previewMaterial
+);
+
+preview.position.set(0, 0.035, -0.35);
+servicePaper.add(preview);
+
+/* Decorative lines */
+
+const lineMaterial = new THREE.MeshStandardMaterial({
+  color: "#a47755"
+});
+
+for (let i = 0; i < 3; i++) {
+  const line = new THREE.Mesh(
+    new THREE.BoxGeometry(1.15 - i * 0.15, 0.018, 0.035),
+    lineMaterial
+  );
+
+  line.position.set(-0.1, 0.055, 0.55 + i * 0.18);
+  servicePaper.add(line);
+}
+
+servicePaper.position.set(-3.2, 1.8, -1.5);
+servicePaper.rotation.set(-0.15, 0.25, -0.2);
+
+scene.add(servicePaper);
+  
 
   /* PENCIL */
 
