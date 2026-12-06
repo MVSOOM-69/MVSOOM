@@ -1037,7 +1037,85 @@ h2 em {
   color: #8b4e37;
   min-height: 15px;
 }
+/* DYNAMIC ORDER FIELDS */
 
+.dynamic-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 18px;
+}
+
+.dynamic-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dynamic-fields label > span {
+  font-size: 9px;
+  color: #74695d;
+}
+
+.dynamic-fields input,
+.dynamic-fields select,
+.dynamic-fields textarea {
+  border: 0;
+  border-bottom: 1px solid #9f927f;
+  background: transparent;
+  border-radius: 0;
+  padding: 9px 0;
+  color: var(--charcoal);
+  outline: none;
+  font-size: 12px;
+  width: 100%;
+}
+
+.dynamic-fields .full-field {
+  grid-column: 1 / -1;
+}
+
+.order-review {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #25231f28;
+}
+
+.order-review[hidden] {
+  display: none;
+}
+
+#orderSummary {
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.review-price {
+  font-size: 11px;
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+.review-back {
+  display: block;
+  margin-top: 18px;
+  border: 0;
+  background: transparent;
+  color: #74695d;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .dynamic-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .dynamic-fields .full-field {
+    grid-column: auto;
+  }
+}
 .footer {
   grid-column: 1 / -1;
   border-top: 1px solid #ffffff35;
