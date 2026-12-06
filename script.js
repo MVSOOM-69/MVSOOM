@@ -108,7 +108,7 @@ const translations = {
     persuasive: "Persuasive",
     oneIdea: "1 creative idea",
     fiveIdeas: "5 creative ideas",
-    projectConcepts: "Innovative project concepts"
+    projectConcepts: "Innovative project concepts",
     descriptions: {
       cv: "Present your experience, skills and story with clarity through thoughtful CV and resume documents.",
       presentations: "Communicate your message through structured, visually engaging presentations.",
@@ -230,7 +230,7 @@ const translations = {
     persuasive: "İkna edici",
     oneIdea: "1 yaratıcı fikir",
     fiveIdeas: "5 yaratıcı fikir",
-    projectConcepts: "Yenilikçi proje konseptleri"
+    projectConcepts: "Yenilikçi proje konseptleri",
     descriptions: {
       cv: "Deneyiminizi, becerilerinizi ve hikâyenizi özenli CV ve özgeçmiş belgeleriyle açıkça sunun.",
       presentations: "Mesajınızı düzenli ve görsel açıdan etkileyici sunumlarla aktarın.",
