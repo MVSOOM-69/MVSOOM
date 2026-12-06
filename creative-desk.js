@@ -128,6 +128,160 @@ secondSheet.castShadow = true;
 secondSheet.receiveShadow = true;
 
 scene.add(secondSheet);
+  
+/* METAL PAPER CLIP */
+
+const clipGroup = new THREE.Group();
+
+const clipMaterial = new THREE.MeshStandardMaterial({
+  color: "#9b9a96",
+  metalness: 0.85,
+  roughness: 0.25
+});
+
+const clipCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-0.12, 0, 0),
+  new THREE.Vector3(-0.12, 0, 0.32),
+  new THREE.Vector3(0.12, 0, 0.32),
+  new THREE.Vector3(0.12, 0, 0.08),
+  new THREE.Vector3(-0.07, 0, 0.08),
+  new THREE.Vector3(-0.07, 0, 0.24),
+  new THREE.Vector3(0.07, 0, 0.24)
+]);
+
+const clipWire = new THREE.Mesh(
+  new THREE.TubeGeometry(clipCurve, 48, 0.018, 8, false),
+  clipMaterial
+);
+
+clipGroup.add(clipWire);
+
+clipGroup.position.set(1.25, 0.09, -1.55);
+clipGroup.rotation.x = Math.PI / 2;
+clipGroup.rotation.z = -0.2;
+
+scene.add(clipGroup);
+
+/* 3D ERASER */
+
+const eraser = new THREE.Mesh(
+  new THREE.BoxGeometry(0.85, 0.22, 0.38),
+  new THREE.MeshStandardMaterial({
+    color: "#c98778",
+    roughness: 0.8
+  })
+);
+
+eraser.position.set(-2.4, 0.13, 2.5);
+eraser.rotation.y = -0.3;
+eraser.rotation.z = -0.08;
+
+eraser.castShadow = true;
+eraser.receiveShadow = true;
+
+scene.add(eraser);
+
+/* 3D WOODEN RULER */
+
+const rulerGroup = new THREE.Group();
+
+const ruler = new THREE.Mesh(
+  new THREE.BoxGeometry(3.2, 0.045, 0.32),
+  new THREE.MeshStandardMaterial({
+    color: "#d8bd96",
+    roughness: 0.65
+  })
+);
+
+rulerGroup.add(ruler);
+
+/* Measurement markings */
+
+const markingMaterial = new THREE.MeshStandardMaterial({
+  color: "#755b43"
+});
+
+for (let i = 0; i < 17; i++) {
+  const marking = new THREE.Mesh(
+    new THREE.BoxGeometry(0.018, 0.012, i % 4 === 0 ? 0.19 : 0.09),
+    markingMaterial
+  );
+
+  marking.position.set(
+    -1.45 + i * 0.18,
+    0.028,
+    -0.08
+  );
+
+  rulerGroup.add(marking);
+}
+
+rulerGroup.position.set(2.5, 0.08, 2.8);
+rulerGroup.rotation.y = -0.25;
+rulerGroup.rotation.z = 0.08;
+
+rulerGroup.traverse(object => {
+  if (object.isMesh) {
+    object.castShadow = true;
+    object.receiveShadow = true;
+  }
+});
+
+scene.add(rulerGroup);
+
+/* CLOSED NOTEBOOK */
+
+const notebookGroup = new THREE.Group();
+
+const notebookCover = new THREE.Mesh(
+  new THREE.BoxGeometry(1.8, 0.16, 2.3),
+  new THREE.MeshStandardMaterial({
+    color: "#725548",
+    roughness: 0.8
+  })
+);
+
+notebookGroup.add(notebookCover);
+
+/* Notebook pages */
+
+const notebookPages = new THREE.Mesh(
+  new THREE.BoxGeometry(1.72, 0.12, 2.22),
+  new THREE.MeshStandardMaterial({
+    color: "#f3eadb",
+    roughness: 0.95
+  })
+);
+
+notebookPages.position.y = 0.09;
+notebookGroup.add(notebookPages);
+
+/* Notebook spine */
+
+const spine = new THREE.Mesh(
+  new THREE.BoxGeometry(0.12, 0.18, 2.3),
+  new THREE.MeshStandardMaterial({
+    color: "#49362e",
+    roughness: 0.8
+  })
+);
+
+spine.position.x = -0.84;
+notebookGroup.add(spine);
+
+notebookGroup.position.set(4, 0.08, -1.8);
+notebookGroup.rotation.y = -0.35;
+notebookGroup.rotation.z = 0.04;
+
+notebookGroup.traverse(object => {
+  if (object.isMesh) {
+    object.castShadow = true;
+    object.receiveShadow = true;
+  }
+});
+
+scene.add(notebookGroup);
+
 
   
 /* FLOATING SERVICE PAPER — PRESENTATION DESIGN */
@@ -182,6 +336,71 @@ servicePaper.position.set(-3.2, 1.8, -1.5);
 servicePaper.rotation.set(-0.15, 0.25, -0.2);
 
 scene.add(servicePaper);
+  
+/* FLOATING SERVICE PAPER — WEBSITE DESIGN */
+
+const websitePaper = new THREE.Group();
+
+const websiteSheet = new THREE.Mesh(
+  new THREE.BoxGeometry(2.2, 0.035, 2.8),
+  new THREE.MeshStandardMaterial({
+    color: "#f8f3e9",
+    roughness: 0.9,
+    side: THREE.DoubleSide
+  })
+);
+
+websitePaper.add(websiteSheet);
+
+/* Website screen preview */
+
+const screen = new THREE.Mesh(
+  new THREE.BoxGeometry(1.7, 0.035, 1.05),
+  new THREE.MeshStandardMaterial({
+    color: "#25231f",
+    roughness: 0.55
+  })
+);
+
+screen.position.set(0, 0.04, -0.35);
+websitePaper.add(screen);
+
+/* Website visual blocks */
+
+const websiteBlockMaterial = new THREE.MeshStandardMaterial({
+  color: "#a47755"
+});
+
+const websiteBlock = new THREE.Mesh(
+  new THREE.BoxGeometry(0.65, 0.025, 0.42),
+  websiteBlockMaterial
+);
+
+websiteBlock.position.set(-0.43, 0.065, -0.42);
+websitePaper.add(websiteBlock);
+
+const websiteLine = new THREE.Mesh(
+  new THREE.BoxGeometry(0.55, 0.025, 0.06),
+  new THREE.MeshStandardMaterial({
+    color: "#f3ebdd"
+  })
+);
+
+websiteLine.position.set(0.42, 0.065, -0.55);
+websitePaper.add(websiteLine);
+
+websitePaper.position.set(3.2, 2.2, -2.5);
+websitePaper.rotation.set(-0.12, -0.3, 0.18);
+
+websitePaper.traverse(object => {
+  if (object.isMesh) {
+    object.castShadow = true;
+    object.receiveShadow = true;
+  }
+});
+
+scene.add(websitePaper);
+
   servicePaper.traverse(object => {
   if (object.isMesh) {
     object.castShadow = true;
