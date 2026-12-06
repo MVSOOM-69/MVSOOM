@@ -462,7 +462,9 @@ function selectCategory(id) {
   const category = categories.find(item => item.id === id);
 
   if (!category) return;
-
+document.getElementById("serviceSelect").addEventListener("change", () => {
+  renderServiceQuestions();
+});
   document.querySelectorAll(".service-object").forEach(button => {
     button.classList.toggle(
       "active",
