@@ -517,6 +517,17 @@ function animate() {
   servicePaper.rotation.x =
     -0.15 + Math.sin(floatTime * 0.6) * 0.08;
 
+/* WEBSITE PAPER ANIMATION */
+
+websitePaper.position.y =
+  2.2 + Math.sin(floatTime * 1.1 + 1.5) * 0.3;
+
+websitePaper.rotation.z =
+  0.18 + Math.sin(floatTime * 0.8 + 1.5) * 0.08;
+
+websitePaper.rotation.x =
+  -0.12 + Math.sin(floatTime * 0.7 + 1.5) * 0.06;
+  
   /* RENDER THE SCENE */
 
   renderer.render(scene, camera);
