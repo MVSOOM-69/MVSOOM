@@ -7,7 +7,7 @@ const sceneContainer = document.querySelector(".desk-scene");
 
 if (sceneContainer) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#e9ddc9");
+  scene.background = null;
 
   const camera = new THREE.PerspectiveCamera(
     35,
