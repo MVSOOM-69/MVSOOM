@@ -590,6 +590,50 @@ const servicePapers = [
   brandingPaper,
   letterPaper
 ];
+  /* DETECT SERVICE PAPER CLICKS */
+window.addEventListener("click", event => {
+  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+  raycaster.setFromCamera(pointer, camera);
+
+  const clickableObjects = [];
+
+  servicePapers.forEach(paper => {
+    paper.traverse(object => {
+      if (object.isMesh) clickableObjects.push(object);
+    });
+  });
+
+  const hits = raycaster.intersectObjects(clickableObjects);
+
+  if (hits.length > 0) {
+    let selectedPaper = hits[0].object;
+
+    while (
+      selectedPaper.parent &&
+      !selectedPaper.userData.category
+    ) {
+      selectedPaper = selectedPaper.parent;
+    }
+
+    const category = selectedPaper.userData.category;
+
+    if (category) {
+      const button = document.querySelector(
+        `.service-object[data-category="${category}"]`
+      );
+
+      if (button) {
+        button.click();
+
+        document.getElementById("services").scrollIntoView({
+          behavior: "smooth"
+        });
+      }
+    }
+  }
+});
 /* SCROLL CAMERA */
 
 let scrollProgress = 0;
