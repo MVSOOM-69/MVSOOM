@@ -546,15 +546,72 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 /* WHATSAPP ORDER FORM */
+/* ORDER REVIEW AND WHATSAPP */
 
-document.getElementById("orderForm").addEventListener("submit", event => {
+const orderForm = document.getElementById("orderForm");
+const orderReview = document.getElementById("orderReview");
+const orderSummary = document.getElementById("orderSummary");
+const formGrid = orderForm.querySelector(".form-grid");
+const formSubmit = orderForm.querySelector(".form-submit");
+const confirmOrder = document.getElementById("confirmOrder");
+const editOrder = document.getElementById("editOrder");
+
+orderForm.addEventListener("submit", event => {
   event.preventDefault();
 
-  const form = event.currentTarget;
+  if (!orderForm.reportValidity()) return;
 
-  if (!form.reportValidity()) return;
+  const data = new FormData(orderForm);
+  const lang = translations[currentLanguage];
 
-  const data = new FormData(form);
+  orderSummary.replaceChildren();
+
+  const fields = orderForm.querySelectorAll(
+    ".form-grid input, .form-grid select, .form-grid textarea"
+  );
+
+  fields.forEach(field => {
+    const value = data.get(field.name);
+
+    if (!value) return;
+
+    const label = field.closest("label");
+    const labelText = label?.querySelector("span")?.textContent
+      || field.name;
+
+    const row = document.createElement("p");
+    const strong = document.createElement("strong");
+
+    strong.textContent = labelText + ": ";
+    row.append(strong, document.createTextNode(value));
+
+    orderSummary.appendChild(row);
+  });
+
+  orderReview.querySelector(".form-heading span:first-child")
+    .textContent = lang.orderSummary;
+
+  orderReview.querySelector(".review-price")
+    .textContent = lang.finalPrice;
+
+  confirmOrder.textContent = lang.confirmOrder;
+  editOrder.textContent = "← " + lang.editOrder;
+
+  formGrid.hidden = true;
+  formSubmit.hidden = true;
+  orderReview.hidden = false;
+
+  document.getElementById("formFeedback").textContent = "";
+});
+
+editOrder.addEventListener("click", () => {
+  orderReview.hidden = true;
+  formGrid.hidden = false;
+  formSubmit.hidden = false;
+});
+
+confirmOrder.addEventListener("click", () => {
+  const data = new FormData(orderForm);
 
   const labels = currentLanguage === "tr"
     ? {
@@ -562,34 +619,58 @@ document.getElementById("orderForm").addEventListener("submit", event => {
         name: "Ad",
         email: "E-posta",
         service: "Hizmet",
-        details: "Proje detayları",
+        details: "Ek gereksinimler",
         deadline: "Teslim tarihi",
-        budget: "Bütçe"
+        budget: "Tahmini bütçe",
+        finalPrice: "Son fiyat: MVSOOM tarafından belirlenecek"
       }
     : {
         title: "MVSOOM — New project request",
         name: "Name",
         email: "Email",
         service: "Service",
-        details: "Project details",
-        deadline: "Deadline",
-        budget: "Budget"
+        details: "Additional requirements",
+        deadline: "Preferred deadline",
+        budget: "Estimated budget",
+        finalPrice: "Final price: To be confirmed by MVSOOM"
       };
 
-  const message = [
+  const serviceSelect = document.getElementById("serviceSelect");
+
+  const messageLines = [
     labels.title,
     "",
     `${labels.name}: ${data.get("name")}`,
     `${labels.email}: ${data.get("email") || "-"}`,
-    `${labels.service}: ${data.get("service")}`,
-    `${labels.details}: ${data.get("details")}`,
+    `${labels.service}: ${serviceSelect.selectedOptions[0].textContent}`
+  ];
+
+  orderForm.querySelectorAll(
+    ".dynamic-fields input, .dynamic-fields select"
+  ).forEach(field => {
+    const value = data.get(field.name);
+
+    if (!value) return;
+
+    const label = field.closest("label");
+    const labelText = label?.querySelector("span")?.textContent
+      || field.name;
+
+    messageLines.push(`${labelText}: ${value}`);
+  });
+
+  messageLines.push(
+    "",
+    `${labels.details}: ${data.get("details") || "-"}`,
     `${labels.deadline}: ${data.get("deadline") || "-"}`,
-    `${labels.budget}: ${data.get("budget") || "-"}`
-  ].join("\n");
+    `${labels.budget}: ${data.get("budget") || "-"}`,
+    "",
+    labels.finalPrice
+  );
 
   const whatsappURL =
     "https://wa.me/918755570211?text=" +
-    encodeURIComponent(message);
+    encodeURIComponent(messageLines.join("\n"));
 
   document.getElementById("formFeedback").textContent =
     currentLanguage === "tr"
