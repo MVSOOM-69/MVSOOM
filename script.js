@@ -244,7 +244,69 @@ const translations = {
     }
   }
 };
+const serviceQuestions = {
+  cv: [
+    { key: "cvType", name: "cvType", type: "select", options: ["student", "professional", "academic"] },
+    { key: "cvPages", name: "cvPages", type: "select", options: ["1", "2", "3+"] },
+    { key: "coverLetter", name: "coverLetter", type: "select", options: ["yes", "no"] },
+    { key: "designStyle", name: "designStyle", type: "select", options: ["modern", "minimal", "creative", "formal"] }
+  ],
 
+  presentations: [
+    { key: "slideCount", name: "slideCount", type: "select", options: ["5–10", "10–20", "20–30", "30+"] },
+    { key: "presentationPurpose", name: "presentationPurpose", type: "select", options: ["Academic", "Business", "Educational", "Personal"] },
+    { key: "presentationLanguage", name: "presentationLanguage", type: "select", options: ["English", "Turkish", "Arabic", "Other"] },
+    { key: "designStyle", name: "designStyle", type: "select", options: ["modern", "minimal", "creative", "formal"] }
+  ],
+
+  documents: [
+    { key: "documentType", name: "documentType", type: "select", options: ["Formal letter", "Application letter", "Motivation letter", "Other"] },
+    { key: "documentPurpose", name: "documentPurpose", type: "text" },
+    { key: "documentLength", name: "documentLength", type: "select", options: ["1 page", "2 pages", "3+ pages"] },
+    { key: "writingTone", name: "writingTone", type: "select", options: ["formal", "friendly", "persuasive"] }
+  ],
+
+  graphic: [
+    { key: "graphicType", name: "graphicType", type: "select", options: ["Poster", "Social media design", "Flyer", "Banner", "Other"] },
+    { key: "graphicSize", name: "graphicSize", type: "text" },
+    { key: "graphicQuantity", name: "graphicQuantity", type: "select", options: ["1", "2–5", "6–10", "10+"] },
+    { key: "graphicStyle", name: "graphicStyle", type: "select", options: ["modern", "minimal", "creative", "formal"] }
+  ],
+
+  cards: [
+    { key: "cardType", name: "cardType", type: "select", options: ["Business card", "Name card", "Personal card"] },
+    { key: "cardSides", name: "cardSides", type: "select", options: ["Single-sided", "Double-sided"] },
+    { key: "cardQuantity", name: "cardQuantity", type: "select", options: ["1 design", "2–5 designs", "6+ designs"] },
+    { key: "designStyle", name: "designStyle", type: "select", options: ["modern", "minimal", "creative", "formal"] }
+  ],
+
+  web: [
+    { key: "websiteType", name: "websiteType", type: "select", options: ["Portfolio", "Business", "Personal", "E-commerce", "Other"] },
+    { key: "websitePages", name: "websitePages", type: "select", options: ["1 page", "2–5 pages", "6–10 pages", "10+ pages"] },
+    { key: "websiteFeatures", name: "websiteFeatures", type: "text" },
+    { key: "contentReady", name: "contentReady", type: "select", options: ["yes", "no"] }
+  ],
+
+  ideas: [
+    { key: "ideaCategory", name: "ideaCategory", type: "text" },
+    { key: "ideaQuantity", name: "ideaQuantity", type: "select", options: ["oneIdea", "fiveIdeas", "projectConcepts"] },
+    { key: "ideaPurpose", name: "ideaPurpose", type: "text" }
+  ],
+
+  video: [
+    { key: "videoType", name: "videoType", type: "select", options: ["YouTube", "Instagram Reel", "TikTok", "Advertisement", "Other"] },
+    { key: "videoDuration", name: "videoDuration", type: "select", options: ["Under 1 minute", "1–3 minutes", "3–5 minutes", "5+ minutes"] },
+    { key: "videoTone", name: "videoTone", type: "select", options: ["formal", "friendly", "persuasive", "creative"] },
+    { key: "videoLanguage", name: "videoLanguage", type: "select", options: ["English", "Turkish", "Arabic", "Other"] }
+  ],
+
+  research: [
+    { key: "researchSubject", name: "researchSubject", type: "text" },
+    { key: "researchLength", name: "researchLength", type: "select", options: ["1–3 pages", "4–6 pages", "7–10 pages", "10+ pages"] },
+    { key: "academicLevel", name: "academicLevel", type: "select", options: ["School", "University", "General"] },
+    { key: "citationStyle", name: "citationStyle", type: "select", options: ["APA", "MLA", "Chicago", "No preference"] }
+  ]
+};
 const categories = [
   { id: "cv", key: "catCv", symbol: "Aa" },
   { id: "presentations", key: "catPresentations", symbol: "▤" },
