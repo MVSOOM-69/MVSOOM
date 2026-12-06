@@ -1377,3 +1377,34 @@ h2 em {
     transform: none;
   }
 }
+/* THREE.JS CREATIVE DESK */
+
+.desk-scene {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.creative-desk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* Hide the previous CSS desk objects */
+.desk-scene > .desk-shadow,
+.desk-scene > .paper-stack,
+.desk-scene > .pencil,
+.desk-scene > .desk-stamp {
+  display: none;
+}
+
+/* Keep the scene caption visible */
+.desk-scene > .scene-caption {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
