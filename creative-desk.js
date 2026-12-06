@@ -64,6 +64,33 @@ scene.add(sunlight);
   desk.position.y = -0.18;
   desk.receiveShadow = true;
   scene.add(desk);
+  
+/* WOODEN DESK SURFACE DETAIL */
+
+const woodGrainMaterial = new THREE.MeshStandardMaterial({
+  color: "#b89570",
+  roughness: 0.92
+});
+
+for (let i = 0; i < 9; i++) {
+  const grain = new THREE.Mesh(
+    new THREE.BoxGeometry(
+      10.8,
+      0.006,
+      0.012
+    ),
+    woodGrainMaterial
+  );
+
+  grain.position.set(
+    0,
+    -0.075,
+    -3.3 + i * 0.8
+  );
+
+  scene.add(grain);
+}
+
 
   /* MAIN PAPER */
 
