@@ -691,5 +691,6 @@ setTimeout(() => {
   if (loader) {
     loader.classList.add("done");
   }
-}, 2500);
+}, 2000);
 
+};,
