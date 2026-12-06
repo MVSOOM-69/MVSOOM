@@ -683,21 +683,13 @@ confirmOrder.addEventListener("click", () => {
 /* INITIALISE */
 
 setLanguage(currentLanguage);
-
 /* LOADER */
 
-function hideLoader() {
-  setTimeout(() => {
-    const loader = document.getElementById("loader");
+setTimeout(() => {
+  const loader = document.getElementById("loader");
 
-    if (loader) {
-      loader.classList.add("done");
-    }
-  }, 2200);
-}
+  if (loader) {
+    loader.classList.add("done");
+  }
+}, 2500);
 
-if (document.readyState === "complete") {
-  hideLoader();
-} else {
-  window.addEventListener("load", hideLoader, { once: true });
-}
