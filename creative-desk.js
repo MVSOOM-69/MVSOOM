@@ -87,6 +87,8 @@ const serviceSheet = new THREE.Mesh(
 );
 
 servicePaper.add(serviceSheet);
+  serviceSheet.castShadow = true;
+serviceSheet.receiveShadow = true;
 
 /* Presentation preview */
 
@@ -123,6 +125,12 @@ servicePaper.position.set(-3.2, 1.8, -1.5);
 servicePaper.rotation.set(-0.15, 0.25, -0.2);
 
 scene.add(servicePaper);
+  servicePaper.traverse(object => {
+  if (object.isMesh) {
+    object.castShadow = true;
+    object.receiveShadow = true;
+  }
+});
   
 
   /* PENCIL */
