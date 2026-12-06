@@ -433,14 +433,14 @@ function setLanguage(language) {
     if (value !== undefined) {
       element.innerHTML = value;
     }
-    /* LANGUAGE BUTTONS */
+  });
+  /* LANGUAGE BUTTONS */
 
 document.querySelectorAll(".lang-btn").forEach(button => {
   button.addEventListener("click", () => {
     setLanguage(button.dataset.lang);
   });
 });
-  });
 
   document.querySelectorAll(".lang-btn").forEach(button => {
     button.classList.toggle(
