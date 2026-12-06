@@ -591,6 +591,17 @@ websitePaper.rotation.z =
 websitePaper.rotation.x =
   -0.12 + Math.sin(floatTime * 0.7 + 1.5) * 0.06;
   
+/* BRANDING PAPER ANIMATION */
+
+brandingPaper.position.y =
+  2.7 + Math.sin(floatTime * 0.9 + 3) * 0.35;
+
+brandingPaper.rotation.z =
+  -0.12 + Math.sin(floatTime * 0.65 + 3) * 0.09;
+
+brandingPaper.rotation.x =
+  -0.1 + Math.sin(floatTime * 0.8 + 3) * 0.07;
+  
   /* RENDER THE SCENE */
 
   renderer.render(scene, camera);
