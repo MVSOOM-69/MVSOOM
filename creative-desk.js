@@ -38,8 +38,18 @@ if (container) {
 
   const sunlight = new THREE.DirectionalLight("#fff8e9", 2.5);
   sunlight.position.set(-3, 8, 5);
-  sunlight.castShadow = true;
-  scene.add(sunlight);
+  
+sunlight.castShadow = true;
+sunlight.shadow.mapSize.set(2048, 2048);
+sunlight.shadow.camera.left = -10;
+sunlight.shadow.camera.right = 10;
+sunlight.shadow.camera.top = 10;
+sunlight.shadow.camera.bottom = -10;
+sunlight.shadow.bias = -0.0005;
+sunlight.shadow.normalBias = 0.03;
+
+scene.add(sunlight);
+  
 
   /* DESK */
 
@@ -226,20 +236,23 @@ scene.add(servicePaper);
 
     paper.rotation.z = -0.08 + Math.sin(currentProgress * 5) * 0.025;
 
+
 /* FLOATING PAPER ANIMATION */
 
-const floatTime = Date.now() * 0.001;
+const floatTime = performance.now() * 0.001;
 
 servicePaper.position.y =
-  1.8 + Math.sin(floatTime * 1.2) * 0.12;
+  1.8 + Math.sin(floatTime * 1.5) * 0.4;
 
 servicePaper.rotation.z =
-  -0.2 + Math.sin(floatTime * 0.7) * 0.035;
-    
-    renderer.render(scene, camera);
-  }
+  -0.2 + Math.sin(floatTime * 0.9) * 0.12;
 
-  animate();
+servicePaper.rotation.x =
+  -0.15 + Math.sin(floatTime * 0.6) * 0.08;
+    
+
+
+    
 
   /* RESPONSIVE */
 
