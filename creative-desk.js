@@ -336,6 +336,7 @@ servicePaper.position.set(-3.2, 1.8, -1.5);
 servicePaper.rotation.set(-0.15, 0.25, -0.2);
 
 scene.add(servicePaper);
+  servicePaper.userData.category = "presentations";
   
 /* FLOATING SERVICE PAPER — WEBSITE DESIGN */
 
@@ -400,6 +401,7 @@ websitePaper.traverse(object => {
 });
 
 scene.add(websitePaper);
+  websitePaper.userData.category = "web";
   
 /* FLOATING SERVICE PAPER — BRANDING */
 
@@ -462,6 +464,7 @@ brandingPaper.traverse(object => {
 });
 
 scene.add(brandingPaper);
+  brandingPaper.userData.category = "graphic";
   /* FLOATING SERVICE PAPER — LETTER & DOCUMENT DESIGN */
 const letterPaper = new THREE.Group();
 
@@ -521,7 +524,7 @@ letterPaper.traverse(object => {
 });
 
 scene.add(letterPaper);
-
+letterPaper.userData.category = "documents";
 
   servicePaper.traverse(object => {
   if (object.isMesh) {
