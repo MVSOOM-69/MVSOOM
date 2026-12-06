@@ -1406,7 +1406,7 @@ h2 em {
 .desk-scene > .scene-caption {
   position: absolute;
   z-index: 2;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 /* MVSOOM — PERSISTENT 3D WORLD */
@@ -1418,7 +1418,7 @@ h2 em {
   height: 100%;
   display: block;
   z-index: 0;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 /* Keep section backgrounds below the 3D world */
