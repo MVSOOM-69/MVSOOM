@@ -400,6 +400,69 @@ websitePaper.traverse(object => {
 });
 
 scene.add(websitePaper);
+  
+/* FLOATING SERVICE PAPER — BRANDING */
+
+const brandingPaper = new THREE.Group();
+
+const brandingSheet = new THREE.Mesh(
+  new THREE.BoxGeometry(2.2, 0.035, 2.8),
+  new THREE.MeshStandardMaterial({
+    color: "#f8f3e9",
+    roughness: 0.9,
+    side: THREE.DoubleSide
+  })
+);
+
+brandingPaper.add(brandingSheet);
+
+/* Brand identity preview */
+
+const brandCircle = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.42, 0.42, 0.035, 48),
+  new THREE.MeshStandardMaterial({
+    color: "#a47755",
+    roughness: 0.65
+  })
+);
+
+brandCircle.rotation.x = Math.PI / 2;
+brandCircle.position.set(-0.35, 0.045, -0.4);
+brandingPaper.add(brandCircle);
+
+/* Brand typography lines */
+
+const brandLineMaterial = new THREE.MeshStandardMaterial({
+  color: "#25231f"
+});
+
+for (let i = 0; i < 3; i++) {
+  const brandLine = new THREE.Mesh(
+    new THREE.BoxGeometry(0.85 - i * 0.12, 0.02, 0.045),
+    brandLineMaterial
+  );
+
+  brandLine.position.set(
+    0.42,
+    0.05,
+    -0.65 + i * 0.16
+  );
+
+  brandingPaper.add(brandLine);
+}
+
+brandingPaper.position.set(0, 2.7, -4);
+brandingPaper.rotation.set(-0.1, 0.05, -0.12);
+
+brandingPaper.traverse(object => {
+  if (object.isMesh) {
+    object.castShadow = true;
+    object.receiveShadow = true;
+  }
+});
+
+scene.add(brandingPaper);
+
 
   servicePaper.traverse(object => {
   if (object.isMesh) {
