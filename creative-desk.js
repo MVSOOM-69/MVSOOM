@@ -660,7 +660,15 @@ brandingPaper.rotation.z =
 
 brandingPaper.rotation.x =
   -0.1 + Math.sin(floatTime * 0.8 + 3) * 0.07;
-  
+  /* LETTER PAPER ANIMATION */
+letterPaper.position.y =
+  2.4 + Math.sin(floatTime * 1.2 + 4.5) * 0.32;
+
+letterPaper.rotation.z =
+  0.16 + Math.sin(floatTime * 0.75 + 4.5) * 0.08;
+
+letterPaper.rotation.x =
+  -0.18 + Math.sin(floatTime * 0.65 + 4.5) * 0.06;
   /* RENDER THE SCENE */
 
   renderer.render(scene, camera);
