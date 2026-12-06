@@ -76,8 +76,9 @@ camera.lookAt(0, 0, 0);
     paperMaterial
   );
 
-  paper.position.set(0, 0.01, 0);
-  paper.rotation.x = -0.04;
+  paper.position.set(0, 0.02, 0);
+paper.rotation.x = -0.16;
+paper.rotation.z = -0.08;
   paper.castShadow = true;
   paper.receiveShadow = true;
   scene.add(paper);
