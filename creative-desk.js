@@ -584,6 +584,7 @@ if (!container) {
   scene.add(smallPaper);
 
 
+  
   /* CAMERA WAYPOINTS */
 
   const cameraWaypoints = [
@@ -619,88 +620,162 @@ if (!container) {
     }
   ];
 
+  /* CONNECT CAMERA TO REAL PAGE SECTIONS */
 
-  /* SCROLL POSITION TRACKING */
+  let sectionAnchors = [];
 
-  let scrollProgress = 0;
-  let currentCameraPosition = camera.position.clone();
-  let currentCameraTarget = new THREE.Vector3(0, 0, 0);
+  let scrollPosition =
+    window.scrollY + window.innerHeight * 0.5;
 
-  function getScrollProgress() {
+  function refreshSectionAnchors() {
 
-    const maxScroll =
-      document.documentElement.scrollHeight -
-      window.innerHeight;
+    sectionAnchors = cameraWaypoints
+      .map(waypoint => {
 
-    if (maxScroll <= 0) return 0;
+        const element = document.querySelector(
+          `[data-world-section="${waypoint.section}"]`
+        );
 
-    return THREE.MathUtils.clamp(
-      window.scrollY / maxScroll,
-      0,
-      1
+        if (!element) return null;
+
+        const rect = element.getBoundingClientRect();
+
+        return {
+          waypoint,
+          position:
+            rect.top +
+            window.scrollY +
+            rect.height * 0.5
+        };
+      })
+      .filter(Boolean);
+
+    sectionAnchors.sort(
+      (a, b) => a.position - b.position
     );
   }
 
-  function updateScroll() {
-    scrollProgress = getScrollProgress();
+  function updateScrollPosition() {
+
+    scrollPosition =
+      window.scrollY + window.innerHeight * 0.5;
   }
 
   window.addEventListener(
     "scroll",
-    updateScroll,
+    updateScrollPosition,
     { passive: true }
   );
 
-  updateScroll();
+  window.addEventListener(
+    "resize",
+    refreshSectionAnchors
+  );
+
+  window.addEventListener(
+    "load",
+    refreshSectionAnchors
+  );
+
+  refreshSectionAnchors();
+  updateScrollPosition();
 
 
   /* CAMERA MOVEMENT */
 
-  function updateCamera() {
+  const currentCameraPosition = camera.position.clone();
 
-    const segmentCount = cameraWaypoints.length - 1;
+  const currentCameraTarget =
+    new THREE.Vector3(0, 0, 0);
 
-    const scaledProgress =
-      scrollProgress * segmentCount;
+  const desiredCameraPosition =
+    new THREE.Vector3();
 
-    const segment = Math.min(
-      Math.floor(scaledProgress),
-      segmentCount - 1
-    );
+  const desiredCameraTarget =
+    new THREE.Vector3();
 
-    const localProgress =
-      scaledProgress - segment;
+  function updateCamera(delta) {
 
-    const easedProgress =
-      localProgress * localProgress *
-      (3 - 2 * localProgress);
+    if (sectionAnchors.length < 2) return;
 
-    const start = cameraWaypoints[segment];
-    const end = cameraWaypoints[segment + 1];
+    let segment = 0;
+    let progress = 0;
 
-    const desiredPosition = start.position.clone().lerp(
-      end.position,
-      easedProgress
-    );
+    if (scrollPosition <= sectionAnchors[0].position) {
 
-    const desiredTarget = start.target.clone().lerp(
-      end.target,
-      easedProgress
-    );
+      segment = 0;
+      progress = 0;
+
+    } else if (
+      scrollPosition >=
+      sectionAnchors[sectionAnchors.length - 1].position
+    ) {
+
+      segment = sectionAnchors.length - 2;
+      progress = 1;
+
+    } else {
+
+      for (let i = 0; i < sectionAnchors.length - 1; i++) {
+
+        const start = sectionAnchors[i];
+        const end = sectionAnchors[i + 1];
+
+        if (
+          scrollPosition >= start.position &&
+          scrollPosition <= end.position
+        ) {
+
+          segment = i;
+
+          progress =
+            (scrollPosition - start.position) /
+            (end.position - start.position);
+
+          break;
+        }
+      }
+    }
+
+    /* Smooth transition */
+
+    progress =
+      progress * progress * (3 - 2 * progress);
+
+    const start = sectionAnchors[segment].waypoint;
+    const end = sectionAnchors[segment + 1].waypoint;
+
+    desiredCameraPosition
+      .copy(start.position)
+      .lerp(end.position, progress);
+
+    desiredCameraTarget
+      .copy(start.target)
+      .lerp(end.target, progress);
+
+    /* Frame-rate independent camera smoothing */
+
+    const smoothing =
+      1 - Math.exp(-3.5 * delta);
 
     currentCameraPosition.lerp(
-      desiredPosition,
-      0.035
+      desiredCameraPosition,
+      smoothing
     );
 
     currentCameraTarget.lerp(
-      desiredTarget,
-      0.035
+      desiredCameraTarget,
+      smoothing
     );
 
     camera.position.copy(currentCameraPosition);
+
     camera.lookAt(currentCameraTarget);
-  }
+       }
+   
+
+  
+
 
 
   /* FLOATING ANIMATION */
@@ -730,21 +805,20 @@ if (!container) {
   }
 
 
-  /* ANIMATION LOOP */
+function animate() {
 
-  function animate() {
+  requestAnimationFrame(animate);
 
-    requestAnimationFrame(animate);
+  const delta = clock.getDelta();
+  const elapsed = clock.elapsedTime;
 
-    const elapsed = clock.getElapsedTime();
+  updateCamera(delta);
+  updateFloatingObjects(elapsed);
 
-    updateCamera();
-    updateFloatingObjects(elapsed);
+  renderer.render(scene, camera);
+}
 
-    renderer.render(scene, camera);
-  }
-
-  animate();
+animate();
 
 
   /* RESPONSIVE RESIZE */
